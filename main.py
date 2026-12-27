@@ -11,7 +11,8 @@ PARTS = [
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     text = "".join(PARTS)
-    # Gate: one sentence, 1-280 chars, non-whitespace.
+    # Gate: one sentence, 1-280 characters, non-whitespace, trailing LF only.
+    # The joke lands in the first line, so keep it tight and single-sentence.
     assert 1 <= len(text) <= 280 and text.strip(), "entry out of gate"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
